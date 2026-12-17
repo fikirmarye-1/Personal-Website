@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fikir's personal website</title>
+    <link  rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h2> Fikir </h2>
+     <nav>
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="skills.html">Skills</a> 
+          <a href="Hobbies.html">Hobbies</a>
+          <a href="contact.html">Contact</a>
+
+    </nav>
+  </header>
+  <section class="contact">
+    <h1>Contact Me</h1>
+    <p class="contact-introduction">
+        Have any question or want to work togather?
+        Feel free to contact me. 
+    </p>
+ <div class="contact-general">
+    <div class="contact-information">
+        <h2>Get in Touch</h2>
+        <p>
+            I would love to hear from you.
+            you can reach me through the following platforms.
+        </p>
+        <div class="contact-detail">
+            <h3>Email</h3>
+            <p>fikirmarye260@gmail.com</p>
+        </div>
+        <div class="contact-detail">
+            <h3>GitHub</h3>
+            <a href="https://github.com/fikirmarye-1" target="_blank">
+                Visit My Github
+            </a>
+        </diiv>
+        <div class="contact-detail">
+            <h3>location<h3>
+            <p>BahrDar, Ethiopia</p>
+        </div>
+    </div>
+    <div class="contact-form">
+        <h2>send me a message</h2>
+        <form id="contactForm" onsubmit="validate()">
+            <label>Your Name</label>
+            <input type="text" id="name" placeholder="enter your name" requaired>
+            <label>Your Email</label>
+            <input type="email" id="email" placeholder="Enter Your Email" requaired>
+            <label>Message</label>
+            <textarea rows="5" id="message" placeholder="Write Your message" requaired></textarea>
+            <button type="submit">Send Message</button>
+            <p id="formMessage"></p>
+        </form>
+        <script>
+            function validate()
+            {
+                let name=document.getElementById("name").value.trim();
+                let email=document.getElementById("email").value.trim();
+                let message=document.getElementById("message").value.trim();
+
+                let formMessage=document.getElementById("formMessage");
+
+                if(name===" " || email===" " || message===" "){
+                    formMessage.innerHTML= "please fill in all fields."
+                    formMessage.style.color= "red";
+                    return;
+                }
+                let emailPattern=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if(!emailPattern.test(email)){
+                    formMessage.innerHTML= "please enter a valid email address.";
+                    formMessage.style.color= "red";
+                    return;
+                }
+
+                
+                formMessage.innerHTML = "Your message has been sent successfully!";
+                formMessage.style.color = "green";
+                 document.getElementById("contactForm").reset();
+                
+            }
+        </script>
+    </div>
+
+  </div>
+  </section>
+</body>
